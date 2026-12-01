@@ -1,7 +1,9 @@
 import { WorkoutIdPageProps, WorkoutItem } from "@/types/types";
 import Image from "next/image";
 import { Suspense } from "react";
-import { Bookmark, CalendarPlus } from "lucide-react";
+
+import AddToToday from "@/components/add-Items/AddToToday";
+import AddToSave from "@/components/add-Items/AddToSave";
 
 
 const LibrarySkeleton = () => (
@@ -110,23 +112,13 @@ const DataFetch = async ({params}:WorkoutIdPageProps) => {
 
           {/* Action Buttons */}
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#d4f832] px-4 py-3 text-xs font-bold text-black transition hover:bg-[#c3e628]"
-            >
-              <CalendarPlus className="h-4 w-4" />
-              <span>Add to today&apos;s plan</span>
-            </button>
 
-            <button
-              type="button"
-              
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#14171a] px-4 py-3 text-xs font-semibold text-gray-200 transition hover:border-white/20 hover:bg-[#1a1e22]"
-            >
-              <Bookmark className="h-4 w-4 text-gray-400" />
-              <span>Save for later</span>
-            </button>
+            <AddToToday workout = {workout}/>
+            
+            <AddToSave workout = {workout} />
+            
+            
+
           </div>
         </div>
       </div>

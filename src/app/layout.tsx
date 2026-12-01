@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import FitlogProvider from "@/context/FitlogContext";
 import Footer from "@/components/shared/Footer";
+import { Suspense } from "react";
+import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,13 +32,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <div className="w-[80%] mx-auto">
           <FitlogProvider>
-            <Navbar />
+            <Suspense
+              fallback={
+                <div className="h-16 border-b border-white/5 bg-[#0d0f10]" />
+              }
+            >
+              <Navbar />
+            </Suspense>
             
 
             <div>{children}</div>
             <Footer />
           </FitlogProvider>
         </div>
+        <ToastContainer
+          position="bottom-right"
+          autoClose={500}
+          theme="dark"
+        />
       </body>
     </html>
   );

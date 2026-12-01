@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import CopyrightYear from "./fotter-CopyrightYear/CopyrightYear";
+import CopyrightYear from "./footer-CopyrightYear/CopyrightYear";
 
 const Footer = () => {
   return (
