@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CopyrightYear from "./fotter-CopyrightYear/CopyrightYear";
 
 const Footer = () => {
   return (
@@ -21,7 +22,7 @@ const Footer = () => {
 
         {/* Right Copyright & Tagline */}
         <p className="text-center text-xs text-gray-500 sm:text-right">
-          © {new Date().getFullYear()} FitLog — Workout Library. Train hard, log
+          © <CopyrightYear /> FitLog — Workout Library. Train hard, log
           honest.
         </p>
       </div>

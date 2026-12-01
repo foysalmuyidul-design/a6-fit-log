@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
-import Banner from "@/components/frontpage/Banner";
 import FitlogProvider from "@/context/FitlogContext";
 import Footer from "@/components/shared/Footer";
 
@@ -32,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="w-[80%] mx-auto">
           <FitlogProvider>
             <Navbar />
-            <Banner />
+            
 
             <div>{children}</div>
             <Footer />

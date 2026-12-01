@@ -29,3 +29,8 @@ export interface FitlogContextType {
 export interface FitlogProviderProps {
   children: ReactNode;
 }
+
+
+export type WorkoutIdPageProps = {
+  params: Promise<{ id: string }>;
+};

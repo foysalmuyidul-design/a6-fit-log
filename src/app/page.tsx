@@ -1,3 +1,4 @@
+import Banner from "@/components/frontpage/Banner";
 import WorkoutCard from "@/components/WorkoutCard";
 import { WorkoutItem } from "@/types/types";
 import { Suspense } from "react";
@@ -20,6 +21,7 @@ const DataFetch = async () => {
 
   return (
     <div className="mt-10">
+      <Banner />
       <h2 className="text-2xl font-bold">THE LIBRARY</h2>
       <p className="mb-5">Twelve lifts covering every major muscle group.</p>
 
