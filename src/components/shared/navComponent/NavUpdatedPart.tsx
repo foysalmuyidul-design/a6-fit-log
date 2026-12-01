@@ -23,7 +23,7 @@ const NavUpdatedPart = () => {
       </Link>
 
       <Link
-        href="/saved"
+        href="/my-plan"
         className="flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white transition-colors"
       >
         <span>Saved</span>
