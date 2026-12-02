@@ -4,13 +4,16 @@ import { WorkoutItem } from "@/types/types";
 import { Suspense } from "react";
 
 const LibrarySkeleton = () => (
-  <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {Array.from({ length: 6 }).map((_, i) => (
-      <div
-        key={i}
-        className="h-80 animate-pulse rounded-2xl border border-white/5 bg-[#111315]"
-      />
-    ))}
+  <div className="mt-10">
+    <p className="mb-4 text-sm text-gray-400">Loading workouts…</p>
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <div
+          key={i}
+          className="h-80 animate-pulse rounded-2xl border border-white/5 bg-[#111315]"
+        />
+      ))}
+    </div>
   </div>
 );
 
@@ -20,8 +23,7 @@ const DataFetch = async () => {
   const data: WorkoutItem[] = await res.json();
 
   return (
-    <div className="mt-10">
-      <Banner />
+    <section id="library" className="scroll-mt-24 pt-6">
       <h2 className="text-2xl font-bold">THE LIBRARY</h2>
       <p className="mb-5">Twelve lifts covering every major muscle group.</p>
 
@@ -30,15 +32,18 @@ const DataFetch = async () => {
           <WorkoutCard key={index} workout={item} />
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
 const page = () => {
   return (
-    <Suspense fallback={<LibrarySkeleton />}>
-      <DataFetch />
-    </Suspense>
+    <div className="mt-10">
+      <Banner />
+      <Suspense fallback={<LibrarySkeleton />}>
+        <DataFetch />
+      </Suspense>
+    </div>
   );
 };
 

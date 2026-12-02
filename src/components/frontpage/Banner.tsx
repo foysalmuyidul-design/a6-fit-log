@@ -23,7 +23,7 @@ const Banner = () => {
 
             <div className="mt-8">
               <Link
-                href="/"
+                href="#library"
                 className="inline-block rounded-xl bg-[#b6f100] px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider text-black transition-transform hover:scale-[1.02] hover:bg-[#c5ff0d] active:scale-[0.98]"
               >
                 Browse Workouts

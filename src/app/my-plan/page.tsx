@@ -1,5 +1,6 @@
 "use client";
 
+import SelectedWorkoutCard from "@/components/SelectedWorkoutCard";
 import { FitlogContext } from "@/context/FitlogContext";
 import Link from "next/link";
 
@@ -164,9 +165,8 @@ const Page = () => {
 
 
       {renderedData.length > 0 ? renderedData.map((item, index) => (
-        <h1 className="mb-10" key={index}>
-          {item.name} - {item.rating} - {item.duration} - {item.caloriesBurned}
-        </h1>
+        <SelectedWorkoutCard key={index} item = {item} />
+        
       )) : <div className="w-full min-h-[40vh] bg-[#131519]/70 border border-dashed border-white/10 rounded-2xl flex flex-col items-center justify-center text-center px-6 py-12 mb-10">
       <h3 className="text-xl font-extrabold text-white tracking-tight uppercase mb-2">
         NOTHING HERE YET
