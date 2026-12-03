@@ -1,49 +1,59 @@
-"use client"
+"use client";
 
-import { FitlogContext } from "@/context/FitlogContext";
+import { useFitlog } from "@/context/FitlogContext";
 import { WorkoutItem } from "@/types/types";
 import { CalendarPlus } from "lucide-react";
-import { useContext } from "react";
+
 import { toast } from "react-toastify";
 
-const AddToToday = ({workout}:{workout:WorkoutItem}) => {
+const AddToToday = ({ workout }: { workout: WorkoutItem }) => {
+  const { plan, setPlan, completedPlanIds, isHydrated } = useFitlog();
 
-    const context = useContext(FitlogContext)
+  const activeLiftsCount = isHydrated
+    ? plan.filter((item) => !completedPlanIds.includes(item.id)).length
+    : 0;
 
-    if (!context) {
-    throw new Error("AddToToday must be used within a FitlogProvider");
+  const isAlreadyAdded =
+    isHydrated && plan.some((item) => item.id === workout.id);
+
+  const isPlanFull = isHydrated && activeLiftsCount >= 5 && !isAlreadyAdded;
+  const isDisabled = isAlreadyAdded || isPlanFull;
+
+  const handleAddToToday = () => {
+    if (isAlreadyAdded) {
+      toast.error(`${workout.name} is already in today's plan`);
+      return;
     }
 
-    
-    const { plan, setPlan } = context
+    const currentActiveCount = plan.filter(
+      (item) => !completedPlanIds.includes(item.id)
+    ).length;
 
-    // Check if this workout is already in today's plan
-  const isAlreadyAdded = plan.some((item) => item.id === workout.id);
+    if (currentActiveCount >= 5) {
+      toast.warning("Today's plan already has 5 lifts. Finish or remove one first.");
+      return;
+    }
 
-    const handleAddToToday = () => {
-    if (isAlreadyAdded) {toast.error(`${workout.name} is already in today's plan`); return };
     setPlan((prevPlan) => [...prevPlan, workout]);
     toast.success(`Added "${workout.name}" to today's plan!`);
-    }
-    return (
-        <button
-              type="button"
-              onClick={()=>handleAddToToday()}
-
-              
-              
-              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${
+  };
+  return (
+    <button
+      type="button"
+      onClick={handleAddToToday}
+      disabled={isDisabled}
+      title={isPlanFull ? "Finish at least one active lift to add more" : undefined}
+      className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${
         isAlreadyAdded
           ? "cursor-default bg-emerald-400/20 text-emerald-300 border border-emerald-400/30"
-          : "bg-[#d4f832] text-black hover:bg-[#c3e628]"
+          : isPlanFull
+            ? "cursor-not-allowed bg-[#21262d] text-gray-500 border border-gray-800 opacity-60"
+            : "cursor-pointer bg-[#d4f832] text-black hover:bg-[#c3e628]"
       }`}
-            >
-                <span>Add to today&apos;s plan</span>
-                <CalendarPlus className="h-4 w-4" />
-              
-            </button>
-    );
+    >
+      <span>{isPlanFull ? "Plan full (5/5)" : "Add to today's plan"}</span>
+      <CalendarPlus className="h-4 w-4" />
+    </button>
+  );
 };
-export default AddToToday
-
-
+export default AddToToday;

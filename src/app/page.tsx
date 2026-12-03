@@ -2,23 +2,12 @@ import Banner from "@/components/frontpage/Banner";
 import WorkoutCard from "@/components/WorkoutCard";
 import { WorkoutItem } from "@/types/types";
 import { Suspense } from "react";
-
-const LibrarySkeleton = () => (
-  <div className="mt-10">
-    <p className="mb-4 text-sm text-gray-400">Loading workouts…</p>
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div
-          key={i}
-          className="h-80 animate-pulse rounded-2xl border border-white/5 bg-[#111315]"
-        />
-      ))}
-    </div>
-  </div>
-);
+import Loading from "./loading";
 
 const DataFetch = async () => {
-  const res = await fetch("https://api.abcz.workers.dev/api/fitlog");
+  const res = await fetch("https://api.abcz.workers.dev/api/fitlog", {
+    cache: "no-store",
+  });
   if (!res.ok) throw new Error("Failed to fetch workouts");
   const data: WorkoutItem[] = await res.json();
 
@@ -40,7 +29,8 @@ const page = () => {
   return (
     <div className="mt-10">
       <Banner />
-      <Suspense fallback={<LibrarySkeleton />}>
+
+      <Suspense fallback={<Loading />}>
         <DataFetch />
       </Suspense>
     </div>

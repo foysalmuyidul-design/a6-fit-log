@@ -1,14 +1,22 @@
 "use client";
 
-import { FitlogContext } from "@/context/FitlogContext";
+import {  useFitlog } from "@/context/FitlogContext";
 import Link from "next/link";
-import { useContext } from "react";
+import { useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 const NavUpdatedPart = () => {
-  const fitcontextData = useContext(FitlogContext);
+  const { plan, saved } = useFitlog();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  
 
-  const planCount = fitcontextData?.plan?.length ?? 0;
-  const savedCount = fitcontextData?.saved?.length ?? 0;
+  const planCount = mounted  ? plan.length : 0;
+  const savedCount = mounted  ? saved.length : 0;
 
   return (
     <div className="navbar-end flex items-center gap-5">

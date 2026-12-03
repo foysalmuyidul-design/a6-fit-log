@@ -1,11 +1,38 @@
-import { WorkoutItem } from "@/types/types";
+"use client"
+import { SelectedWorkoutCardProps } from "@/types/types";
 import Image from "next/image";
 import { Clock, Flame, Star, Check, X } from "lucide-react";
 import Link from "next/link";
 
-const SelectedWorkoutCard = ({ item }: { item: WorkoutItem }) => {
+import { toast } from "react-toastify";
+import { useFitlog } from "@/context/FitlogContext";
+
+
+
+const SelectedWorkoutCard = ({ item, activeTab, onRemove  }: SelectedWorkoutCardProps) => {
+
+  const { completedPlanIds,
+    completedSavedIds, markWorkoutDone, removeWorkoutDone } = useFitlog();
+  const isMarked = activeTab === "plan"
+      ? completedPlanIds.includes(item.id)
+      : completedSavedIds.includes(item.id);
+
+  const handleMarked = () => {
+    markWorkoutDone(item.id, activeTab);
+    toast.success(`${item.name} is marked as done.`)
+  }
+
+  const handleRemoveWorkout = () => {
+    onRemove(item.id);
+    removeWorkoutDone(item.id, activeTab);
+    toast.info(`Removed ${item.name}.`);
+
+
+  } 
   return (
-    <div className="bg-[#181b22] border border-white/5 p-3.5 rounded-xl mb-4 flex items-center justify-between gap-4">
+    <div className={`bg-[#181b22] border border-white/5 p-3.5 rounded-xl mb-4 flex flex-col md:flex-row items-center justify-between gap-4 transition-opacity ${
+        isMarked ? "opacity-65" : ""
+      }`}>
       {/* Left Section: Thumbnail & Info */}
 
       <div className="flex items-center gap-4">
@@ -18,7 +45,9 @@ const SelectedWorkoutCard = ({ item }: { item: WorkoutItem }) => {
         />
 
         <div className="flex flex-col justify-center">
-          <h2 className="text-white font-bold uppercase tracking-wide text-lg leading-tight">
+          <h2 className={`font-bold uppercase tracking-wide text-lg leading-tight ${
+              isMarked ? "line-through text-gray-400" : "text-white"
+            }`}>
             {item.name}
           </h2>
           <p className="text-gray-400 text-xs mt-0.5">{item.equipment}</p>
@@ -42,22 +71,28 @@ const SelectedWorkoutCard = ({ item }: { item: WorkoutItem }) => {
 
       {/* Right Section: Action Buttons */}
       <div className="flex items-center gap-2.5 shrink-0">
-        <Link href={`/workouts/${item.id}`}><button
-          type="button"
-          className="px-4 py-2 rounded-full bg-[#252932] hover:bg-[#2f3440] text-gray-200 text-xs font-medium transition-colors"
+        <Link href={`/workouts/${item.id}`} className="px-4 py-2 rounded-full bg-[#252932] hover:bg-[#2f3440] text-gray-200 text-xs font-medium transition-colors"
         >
           View Details
-        </button></Link>
+        </Link>
 
         <button
+          onClick={handleMarked}
+          disabled = {isMarked}
           type="button"
-          className="px-4 py-2 rounded-full bg-[#c5f82a] hover:bg-[#b5e622] text-black text-xs font-semibold flex items-center gap-1.5 transition-colors"
+          className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+            isMarked
+              ? "bg-emerald-500/20 text-emerald-400 cursor-not-allowed"
+              : "bg-[#c5f82a] hover:bg-[#b5e622] text-black cursor-pointer"
+          }`}
         >
           <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-          Mark as Done
+          {isMarked ? 'Completed' : 'Mark as Done'}
+          
         </button>
 
         <button
+          onClick={handleRemoveWorkout}
           type="button"
           aria-label="Remove workout"
           className="p-2 text-gray-400 hover:text-white transition-colors"

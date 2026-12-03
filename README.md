@@ -1,36 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Project name - Fit Log
 
-## Getting Started
+Description - FITLOG is a sleek, dark-mode fitness companion and workout planner designed to help users build structured daily gym routines with zero distractions. Users can explore a curated library of compound and isolation exercises, inspect detailed form instructions and metrics, and seamlessly organize their daily training sessions while tracking total workout duration and estimated calorie burn.
 
-First, run the development server:
+Technologies used -
+• Framework: Next.js (App Router — identified via the "Create Next App" browser tab)
+• Library: React.js (Client-side state management for live Plan/Saved counters and dynamic UI updates)
+• Styling: Tailwind CSS (Responsive grid layouts, custom dark-mode palette, and high-contrast neon accents)
+• UI Notifications: React Toastify (Interactive toast alerts for adding and saving exercises)
+• Icons: Lucide React (Minimalist iconography for timers, calories, ratings, and navigation)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Features - 
+1. Curated Workout Library: A responsive grid showcasing 12 distinct exercises across major muscle groups, complete with custom illustrated artwork, equipment tags, duration, and calorie estimates.
+2. Detailed Exercise Breakdown: Dedicated exercise detail pages displaying targeted muscle groups, difficulty levels, recommended sets and reps, step-by-step form instructions, and user ratings.
+3. Interactive Daily Plan Builder: One-click functionality to add workouts to "Today's Plan" or bookmark them under "Saved" for later, featuring real-time navbar badge counters and instant toast notifications.
+4. Live Workout Metrics Dashboard: An automated summary header on the "My Plan" page that dynamically calculates total exercises, cumulative workout minutes, and total estimated calories burned.
+5. Routine Management & Progress Tracking: Dedicated tabs to switch between active daily routines and saved workouts, complete with sorting options, quick detail previews, and "Mark as Done" completion toggles.

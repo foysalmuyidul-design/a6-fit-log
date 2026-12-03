@@ -17,12 +17,20 @@ export interface WorkoutItem {
   instructions: string[];
 }
 
+
+export type WorkoutTab = "plan" | "saved";
+
 // 2. Context shape
 export interface FitlogContextType {
   plan: WorkoutItem[];
   setPlan: Dispatch<SetStateAction<WorkoutItem[]>>;
   saved: WorkoutItem[];
   setSaved: Dispatch<SetStateAction<WorkoutItem[]>>;
+  completedPlanIds: number[];
+  completedSavedIds: number[];
+  markWorkoutDone: (id: number, tab: WorkoutTab) => void;
+  removeWorkoutDone: (id: number, tab: WorkoutTab) => void;
+  isHydrated: boolean;
 }
 
 // 3. Provider Component
@@ -34,3 +42,9 @@ export interface FitlogProviderProps {
 export type WorkoutIdPageProps = {
   params: Promise<{ id: string }>;
 };
+
+export interface SelectedWorkoutCardProps {
+  item: WorkoutItem;
+  activeTab: "plan" | "saved";
+  onRemove: (id: number) => void;
+}

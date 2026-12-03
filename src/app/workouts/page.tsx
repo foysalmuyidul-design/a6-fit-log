@@ -1,20 +1,7 @@
 import WorkoutCard from "@/components/WorkoutCard";
 import { WorkoutItem } from "@/types/types";
-import { Suspense } from "react";
 
-const LibrarySkeleton = () => (
-  <div className="mt-10">
-    <p className="mb-4 text-sm text-gray-400">Loading workouts…</p>
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div
-          key={i}
-          className="h-80 animate-pulse rounded-2xl border border-white/5 bg-[#111315]"
-        />
-      ))}
-    </div>
-  </div>
-);
+
 
 const DataFetch = async () => {
   const res = await fetch("https://api.abcz.workers.dev/api/fitlog");
@@ -37,9 +24,9 @@ const DataFetch = async () => {
 
 const page = () => {
   return (
-    <Suspense fallback={<LibrarySkeleton />}>
+    
       <DataFetch />
-    </Suspense>
+    
   );
 };
 
